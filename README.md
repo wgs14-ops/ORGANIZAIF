@@ -1,35 +1,9 @@
-OrganizaIF
+*OrganizaIF*
 
-Sistema web para estudantes organizarem tarefas, provas e materiais escolares, acompanhando seus prazos em um só lugar.
+Sistema web para ajudar estudantes a organizar tarefas, provas e materiais escolares.
 
-Objetivo
+Objetivo: facilitar a organização da rotina escolar e o acompanhamento dos prazos.
 
-O OrganizaIF tem como objetivo auxiliar os estudantes na organização da rotina acadêmica, permitindo o acompanhamento de atividades, avaliações e materiais de estudo.
+Tecnologias: HTML, CSS, JavaScript, Node.js, Express e Sequelize.
 
-Funcionalidades planejadas
-
-* Cadastro e organização de tarefas;
-* Registro de provas e avaliações;
-* Organização de materiais de estudo;
-* Separação de atividades por matérias;
-* Acompanhamento de prazos.
-
-Tecnologias utilizadas
-
-* HTML
-* CSS
-* JavaScript
-* Node.js
-* Express
-* Sequelize
-* PostgreSQL
-
-Desenvolvimento
-
-O projeto está em desenvolvimento. Nesta etapa, foram organizados o protótipo inicial, a estrutura do servidor e os models que representam as principais entidades do sistema.
-
-As funcionalidades serão implementadas progressivamente durante o desenvolvimento.
-
-
-
-Projeto desenvolvido para a disciplina de Programação 1.
+Status: projeto em desenvolvimento.
