@@ -1,4 +1,4 @@
-*OrganizaIF*
+# OrganizaIF
 
 Sistema web para ajudar estudantes a organizar tarefas, provas e materiais escolares.
 
