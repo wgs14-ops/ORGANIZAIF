@@ -1,0 +1,29 @@
+name: Validar ORGANIZAIF
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências do backend
+        run: npm install
+
+      - name: Instalar dependências do React
+        run: npm install
+        working-directory: react-app
+
+      - name: Compilar aplicação React
+        run: npm run build
+        working-directory: react-app
