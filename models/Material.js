@@ -9,25 +9,57 @@ const Material = sequelize.define("Material", {
     autoIncrement: true
   },
 
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "user_id"
+  },
+
+  subjectId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "subject_id"
+  },
+
   title: {
-    type: DataTypes.STRING,
-    allowNull: false
+    type: DataTypes.STRING(150),
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: "O título do material é obrigatório."
+      }
+    }
   },
 
   type: {
-    type: DataTypes.STRING,
-    allowNull: true
+    type: DataTypes.ENUM(
+      "pdf",
+      "video",
+      "link",
+      "livro",
+      "outro"
+    ),
+    allowNull: false,
+    defaultValue: "outro"
   },
 
   url: {
-    type: DataTypes.STRING,
-    allowNull: true
+    type: DataTypes.STRING(500),
+    allowNull: true,
+    validate: {
+      isUrl: {
+        msg: "Informe um endereço válido."
+      }
+    }
   },
 
   description: {
     type: DataTypes.TEXT,
     allowNull: true
   }
+}, {
+  tableName: "Materials",
+  timestamps: true
 });
 
 module.exports = Material;
