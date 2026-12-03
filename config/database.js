@@ -3,21 +3,30 @@ require("dotenv").config();
 
 const { Sequelize } = require("sequelize");
 
-const sequelize = new Sequelize(
-  process.env.DATABASE_URL ||
-    "postgres://user:password@localhost:5432/organizaif",
-  {
-    dialect: "postgres",
-    logging: false,
-    dialectOptions: process.env.DATABASE_URL
-      ? {
-          ssl: {
-            require: true,
-            rejectUnauthorized: false
-          }
-        }
-      : {}
+if (!process.env.DATABASE_URL) {
+  throw new Error(
+    "DATABASE_URL não foi configurada no arquivo .env"
+  );
+}
+
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+  dialect: "postgres",
+
+  logging: false,
+
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  },
+
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000
   }
-);
+});
 
 module.exports = sequelize;
