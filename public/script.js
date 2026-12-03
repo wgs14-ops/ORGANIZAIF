@@ -560,10 +560,31 @@ function configurarNavegacao() {
   }
 
   const loginForm = document.getElementById("loginForm");
-  if (loginForm) loginForm.addEventListener("submit", entrar);
+  if (loginForm) {
+    loginForm.addEventListener("submit", entrar);
+  }
 
   const registerForm = document.getElementById("registerForm");
-  if (registerForm) registerForm.addEventListener("submit", cadastrar);
+  if (registerForm) {
+    registerForm.addEventListener("submit", cadastrar);
+  }
+
+  const showRegister = document.getElementById("showRegister");
+  const showLogin = document.getElementById("showLogin");
+
+  if (showRegister) {
+    showRegister.addEventListener("click", () => {
+      document.getElementById("loginFormContainer").hidden = true;
+      document.getElementById("registerFormContainer").hidden = false;
+    });
+  }
+
+  if (showLogin) {
+    showLogin.addEventListener("click", () => {
+      document.getElementById("registerFormContainer").hidden = true;
+      document.getElementById("loginFormContainer").hidden = false;
+    });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
