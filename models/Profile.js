@@ -9,20 +9,30 @@ const Profile = sequelize.define("Profile", {
     autoIncrement: true
   },
 
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    unique: true,
+    field: "user_id"
+  },
+
   phone: {
-    type: DataTypes.STRING,
+    type: DataTypes.STRING(20),
     allowNull: true
   },
 
   course: {
-    type: DataTypes.STRING,
+    type: DataTypes.STRING(100),
     allowNull: true
   },
 
   semester: {
-    type: DataTypes.STRING,
+    type: DataTypes.STRING(30),
     allowNull: true
   }
+}, {
+  tableName: "Profiles",
+  timestamps: true
 });
 
 module.exports = Profile;
