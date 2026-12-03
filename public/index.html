@@ -1,215 +1,493 @@
-
-
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>OrganizaIF | Organizador escolar</title>
+  <title>ORGANIZAIF | Organização Acadêmica</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-  <header class="topbar">
+  <!-- LOGIN E CADASTRO -->
+  <section id="authSection" class="auth-section">
+    <div class="auth-card">
 
-    <div class="brand">
-
-      <span class="brand-mark">O</span>
-
-      <span>OrganizaIF</span>
-
-    </div>
-
-    <span class="tag">Organização escolar</span>
-
-  </header>
-
-  <main class="container">
-
-    <section class="welcome">
-
-      <div>
-
-        <p class="eyebrow">SEU ESPAÇO DE ESTUDOS</p>
-
-        <h1>Organize sua rotina.<br>
-
-          <span>Uma tarefa de cada vez.</span>
-
-        </h1>
-
-        <p class="intro">
-
-          Cadastre suas atividades e acompanhe o que precisa fazer.
-
-        </p>
-
+      <div class="brand text-center">
+        <h1>ORGANIZAIF</h1>
+        <p>Organize seus estudos. Conquiste seus objetivos.</p>
       </div>
 
-      <div class="welcome-icon" aria-hidden="true">✓</div>
+      <div id="loginFormContainer">
+        <h2>Entrar</h2>
 
-    </section>
-
-    <section class="summary" aria-label="Resumo das tarefas">
-
-      <article class="summary-card">
-
-        <span>Atividades cadastradas</span>
-
-        <strong id="total">0</strong>
-
-      </article>
-
-      <article class="summary-card">
-
-        <span>Pendentes</span>
-
-        <strong id="pending">0</strong>
-
-      </article>
-
-      <article class="summary-card">
-
-        <span>Concluídas</span>
-
-        <strong id="done">0</strong>
-
-      </article>
-
-    </section>
-
-    <section class="content-grid">
-
-      <section class="panel">
-
-        <div class="panel-heading">
-
-          <div>
-
-            <p class="eyebrow">NOVA ATIVIDADE</p>
-
-            <h2>Adicionar tarefa</h2>
-
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="loginEmail" required>
           </div>
 
-        </div>
-
-        <form id="task-form">
-
-          <label for="title">Nome da tarefa</label>
-
-          <input
-
-            id="title"
-
-            name="title"
-
-            type="text"
-
-            placeholder="Ex.: Exercícios de matemática"
-
-            required
-
-            maxlength="90"
-
-          >
-
-          <div class="form-row">
-
-            <div>
-
-              <label for="subject">Disciplina</label>
-
-              <select id="subject" name="subject">
-
-                <option>Matemática</option>
-
-                <option>Programação</option>
-
-                <option>Português</option>
-
-                <option>Física</option>
-
-                <option>Química</option>
-
-                <option>Outra</option>
-
-              </select>
-
-            </div>
-
-            <div>
-
-              <label for="due">Prazo</label>
-
-              <input id="due" name="due" type="date">
-
-            </div>
-
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="loginPassword" required>
           </div>
 
-          <button type="submit" class="primary-button">
-
-            + Adicionar tarefa
-
+          <button type="submit" class="btn btn-primary w-100">
+            Entrar
           </button>
-
         </form>
 
-        <p class="note">
-
-          Protótipo inicial: as tarefas ficam salvas neste navegador.
-
+        <p class="auth-switch">
+          Ainda não tem conta?
+          <button type="button" id="showRegister">Cadastre-se</button>
         </p>
+      </div>
 
-      </section>
+      <div id="registerFormContainer" hidden>
+        <h2>Criar conta</h2>
 
-      <section class="panel">
-
-        <div class="tasks-heading">
-
-          <div>
-
-            <p class="eyebrow">SEU PLANEJAMENTO</p>
-
-            <h2>Minhas tarefas</h2>
-
+        <form id="registerForm">
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="registerName" maxlength="100" required>
           </div>
 
-          <span class="small-label">Lista</span>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="registerEmail" required>
+          </div>
 
-        </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="registerPassword" minlength="8" required>
+            <small>A senha deve ter pelo menos 8 caracteres.</small>
+          </div>
 
-        <div id="task-list" class="task-list"></div>
+          <button type="submit" class="btn btn-primary w-100">
+            Criar conta
+          </button>
+        </form>
 
-        <p id="empty" class="empty">
-
-          Nenhuma tarefa cadastrada ainda.
-
+        <p class="auth-switch">
+          Já tem uma conta?
+          <button type="button" id="showLogin">Entrar</button>
         </p>
+      </div>
 
-      </section>
+      <div id="authMessage" class="message-area" role="alert"></div>
 
-    </section>
+    </div>
+  </section>
 
-    <footer>
+  <!-- SISTEMA PRINCIPAL -->
+  <section id="appSection" hidden>
 
-      OrganizaIF · Protótipo acadêmico
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">ORGANIZAIF</a>
 
-    </footer>
+        <div class="d-flex align-items-center gap-3">
+          <span id="userName" class="text-white"></span>
+          <button id="logoutButton" class="btn btn-outline-light btn-sm">
+            Sair
+          </button>
+        </div>
+      </div>
+    </nav>
 
-  </main>
+    <div class="container-fluid">
+      <div class="row">
 
+        <!-- MENU -->
+        <aside class="col-md-3 col-lg-2 sidebar">
+          <h6>MENU PRINCIPAL</h6>
+
+          <button class="menu-button active" data-page="dashboard">Visão geral</button>
+          <button class="menu-button" data-page="subjects">Matérias</button>
+          <button class="menu-button" data-page="tasks">Tarefas</button>
+          <button class="menu-button" data-page="exams">Avaliações</button>
+          <button class="menu-button" data-page="materials">Materiais</button>
+          <button class="menu-button" data-page="categories">Categorias</button>
+          <button class="menu-button" data-page="profile">Meu perfil</button>
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="col-md-9 col-lg-10 main-content">
+
+          <!-- VISÃO GERAL -->
+          <section id="dashboardPage" class="content-page">
+            <div class="page-heading">
+              <h2>Visão geral</h2>
+              <p>Acompanhe sua organização acadêmica.</p>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                  <span>Matérias</span>
+                  <strong id="totalSubjects">0</strong>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                  <span>Tarefas</span>
+                  <strong id="totalTasks">0</strong>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                  <span>Avaliações</span>
+                  <strong id="totalExams">0</strong>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                  <span>Materiais</span>
+                  <strong id="totalMaterials">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <h3>Próximas tarefas</h3>
+              <div id="upcomingTasks">
+                <p class="empty-message">Carregando tarefas...</p>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <h3>Próximas avaliações</h3>
+              <div id="upcomingExams">
+                <p class="empty-message">Carregando avaliações...</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- MATÉRIAS -->
+          <section id="subjectsPage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Minhas matérias</h2>
+              <p>Cadastre e organize suas disciplinas.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="subjectForm">
+                <input type="hidden" id="subjectId">
+
+                <div class="row g-3">
+                  <div class="col-md-5">
+                    <label for="subjectName" class="form-label">Nome</label>
+                    <input id="subjectName" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="subjectTeacher" class="form-label">Professor</label>
+                    <input id="subjectTeacher" class="form-control">
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="subjectColor" class="form-label">Cor</label>
+                    <input id="subjectColor" type="color" class="form-control form-control-color" value="#4F8A70">
+                  </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">Salvar matéria</button>
+                <button class="btn btn-secondary mt-3" type="button" id="cancelSubject">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="content-card">
+              <div id="subjectsList"></div>
+            </div>
+          </section>
+
+          <!-- TAREFAS -->
+          <section id="tasksPage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Minhas tarefas</h2>
+              <p>Controle suas atividades escolares.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="taskForm">
+                <input type="hidden" id="taskId">
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="taskTitle" class="form-label">Título</label>
+                    <input id="taskTitle" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="taskSubject" class="form-label">Matéria</label>
+                    <select id="taskSubject" class="form-select" required>
+                      <option value="">Selecione</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="taskDueDate" class="form-label">Prazo</label>
+                    <input id="taskDueDate" type="date" class="form-control">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="taskStatus" class="form-label">Status</label>
+                    <select id="taskStatus" class="form-select">
+                      <option value="pendente">Pendente</option>
+                      <option value="em andamento">Em andamento</option>
+                      <option value="concluida">Concluída</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="taskPriority" class="form-label">Prioridade</label>
+                    <select id="taskPriority" class="form-select">
+                      <option value="baixa">Baixa</option>
+                      <option value="normal" selected>Normal</option>
+                      <option value="alta">Alta</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="taskDescription" class="form-label">Descrição</label>
+                    <textarea id="taskDescription" class="form-control"></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="taskCategories" class="form-label">Categorias</label>
+                    <select id="taskCategories" class="form-select" multiple></select>
+                    <small>Você pode selecionar mais de uma categoria.</small>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">Salvar tarefa</button>
+                <button class="btn btn-secondary mt-3" type="button" id="cancelTask">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="content-card">
+              <div id="tasksList"></div>
+            </div>
+          </section>
+
+          <!-- AVALIAÇÕES -->
+          <section id="examsPage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Avaliações</h2>
+              <p>Organize suas provas e trabalhos.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="examForm">
+                <input type="hidden" id="examId">
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="examTitle" class="form-label">Título</label>
+                    <input id="examTitle" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="examSubject" class="form-label">Matéria</label>
+                    <select id="examSubject" class="form-select" required>
+                      <option value="">Selecione</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="examDate" class="form-label">Data</label>
+                    <input id="examDate" type="date" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="examLocation" class="form-label">Local</label>
+                    <input id="examLocation" class="form-control">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="examStatus" class="form-label">Status</label>
+                    <select id="examStatus" class="form-select">
+                      <option value="agendada">Agendada</option>
+                      <option value="realizada">Realizada</option>
+                      <option value="cancelada">Cancelada</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="examDescription" class="form-label">Descrição</label>
+                    <textarea id="examDescription" class="form-control"></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="examContent" class="form-label">Conteúdo para estudar</label>
+                    <textarea id="examContent" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">Salvar avaliação</button>
+                <button class="btn btn-secondary mt-3" type="button" id="cancelExam">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="content-card">
+              <div id="examsList"></div>
+            </div>
+          </section>
+
+          <!-- MATERIAIS -->
+          <section id="materialsPage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Materiais de estudo</h2>
+              <p>Guarde seus conteúdos em um só lugar.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="materialForm">
+                <input type="hidden" id="materialId">
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="materialTitle" class="form-label">Título</label>
+                    <input id="materialTitle" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="materialSubject" class="form-label">Matéria</label>
+                    <select id="materialSubject" class="form-select" required>
+                      <option value="">Selecione</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="materialType" class="form-label">Tipo</label>
+                    <select id="materialType" class="form-select">
+                      <option value="pdf">PDF</option>
+                      <option value="video">Vídeo</option>
+                      <option value="link">Link</option>
+                      <option value="livro">Livro</option>
+                      <option value="outro">Outro</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="materialUrl" class="form-label">Endereço do material</label>
+                    <input id="materialUrl" type="url" class="form-control">
+                  </div>
+
+                  <div class="col-12">
+                    <label for="materialDescription" class="form-label">Descrição</label>
+                    <textarea id="materialDescription" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">Salvar material</button>
+                <button class="btn btn-secondary mt-3" type="button" id="cancelMaterial">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="content-card">
+              <div id="materialsList"></div>
+            </div>
+          </section>
+
+          <!-- CATEGORIAS -->
+          <section id="categoriesPage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Categorias</h2>
+              <p>Crie categorias para organizar suas tarefas.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+
+                <div class="row g-3">
+                  <div class="col-md-5">
+                    <label for="categoryName" class="form-label">Nome</label>
+                    <input id="categoryName" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="categoryColor" class="form-label">Cor</label>
+                    <input id="categoryColor" type="color" class="form-control form-control-color" value="#4F8A70">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="categoryDescription" class="form-label">Descrição</label>
+                    <input id="categoryDescription" class="form-control">
+                  </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">Salvar categoria</button>
+                <button class="btn btn-secondary mt-3" type="button" id="cancelCategory">Cancelar</button>
+              </form>
+            </div>
+
+            <div class="content-card">
+              <div id="categoriesList"></div>
+            </div>
+          </section>
+
+          <!-- PERFIL -->
+          <section id="profilePage" class="content-page" hidden>
+            <div class="page-heading">
+              <h2>Meu perfil</h2>
+              <p>Consulte e atualize suas informações.</p>
+            </div>
+
+            <div class="content-card">
+              <form id="profileForm">
+                <div class="mb-3">
+                  <label for="profileName" class="form-label">Nome</label>
+                  <input id="profileName" class="form-control" disabled>
+                </div>
+
+                <div class="mb-3">
+                  <label for="profileEmail" class="form-label">E-mail</label>
+                  <input id="profileEmail" class="form-control" disabled>
+                </div>
+
+                <div class="mb-3">
+                  <label for="profilePhone" class="form-label">Telefone</label>
+                  <input id="profilePhone" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                  <label for="profileCourse" class="form-label">Curso</label>
+                  <input id="profileCourse" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                  <label for="profileSemester" class="form-label">Período/Semestre</label>
+                  <input id="profileSemester" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Atualizar perfil
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <div id="appMessage" class="message-area" role="alert"></div>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
 
 </body>
-
 </html>
