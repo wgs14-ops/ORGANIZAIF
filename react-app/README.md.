@@ -1,0 +1,37 @@
+
+# ORGANIZAIF - Aplicação React
+
+Aplicação desenvolvida em React para consultar as matérias cadastradas no sistema ORGANIZAIF.
+
+## Tecnologias
+
+- React
+- JavaScript
+- Vite
+- CSS
+- API REST
+- Node.js
+
+## Funcionalidades
+
+- Login de usuário
+- Consulta de sessão
+- Listagem de matérias
+- Consulta de dados armazenados no banco de dados
+- Encerramento de sessão
+
+## Execução
+
+Entre na pasta react-app e instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o ambiente de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+O aplicativo utiliza a API do servidor Express do ORGANIZAIF.
