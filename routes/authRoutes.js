@@ -3,47 +3,52 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const { body, validationResult } = require("express-validator");
 
-const { User, Profile } = require("../models");
+const { sequelize, User, Profile } = require("../models");
 
 const router = express.Router();
+
+function validar(req, res) {
+  const erros = validationResult(req);
+
+  if (!erros.isEmpty()) {
+    res.status(400).json({
+      success: false,
+      errors: erros.array()
+    });
+    return false;
+  }
+
+  return true;
+}
 
 // CADASTRO
 router.post(
   "/register",
   [
-    body("name")
-      .trim()
-      .notEmpty()
+    body("name").trim().notEmpty()
       .withMessage("Informe seu nome."),
-
-    body("email")
-      .trim()
-      .isEmail()
+    body("email").trim().isEmail()
       .withMessage("Informe um e-mail válido.")
       .normalizeEmail(),
-
-    body("password")
-      .isLength({ min: 8 })
+    body("password").isLength({ min: 8 })
       .withMessage("A senha deve ter pelo menos 8 caracteres.")
   ],
   async (req, res) => {
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-      return res.status(400).json({
-        success: false,
-        errors: errors.array()
-      });
-    }
+    if (!validar(req, res)) return;
 
     const { name, email, password } = req.body;
 
+    const transaction = await sequelize.transaction();
+
     try {
       const existingUser = await User.findOne({
-        where: { email }
+        where: { email },
+        transaction
       });
 
       if (existingUser) {
+        await transaction.rollback();
+
         return res.status(409).json({
           success: false,
           message: "Este e-mail já está cadastrado."
@@ -57,25 +62,49 @@ router.post(
         email,
         passwordHash,
         role: "student"
-      });
+      }, { transaction });
 
       await Profile.create({
         userId: user.id
-      });
+      }, { transaction });
 
-      req.session.userId = user.id;
+      await transaction.commit();
 
-      return res.status(201).json({
-        success: true,
-        message: "Cadastro realizado com sucesso!",
-        user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role
+      req.session.regenerate((error) => {
+        if (error) {
+          return res.status(500).json({
+            success: false,
+            message: "Cadastro realizado, mas não foi possível iniciar a sessão. Faça login."
+          });
         }
+
+        req.session.userId = user.id;
+
+        req.session.save((saveError) => {
+          if (saveError) {
+            return res.status(500).json({
+              success: false,
+              message: "Cadastro realizado, mas não foi possível salvar a sessão. Faça login."
+            });
+          }
+
+          return res.status(201).json({
+            success: true,
+            message: "Cadastro realizado com sucesso!",
+            user: {
+              id: user.id,
+              name: user.name,
+              email: user.email,
+              role: user.role
+            }
+          });
+        });
       });
     } catch (error) {
+      if (!transaction.finished) {
+        await transaction.rollback();
+      }
+
       console.error("Erro no cadastro:", error);
 
       return res.status(500).json({
@@ -90,25 +119,14 @@ router.post(
 router.post(
   "/login",
   [
-    body("email")
-      .trim()
-      .isEmail()
+    body("email").trim().isEmail()
       .withMessage("Informe um e-mail válido.")
       .normalizeEmail(),
-
-    body("password")
-      .notEmpty()
+    body("password").notEmpty()
       .withMessage("Informe sua senha.")
   ],
   async (req, res) => {
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-      return res.status(400).json({
-        success: false,
-        errors: errors.array()
-      });
-    }
+    if (!validar(req, res)) return;
 
     const { email, password } = req.body;
 
@@ -124,20 +142,20 @@ router.post(
         });
       }
 
-      const passwordMatches = await bcrypt.compare(
+      const senhaCorreta = await bcrypt.compare(
         password,
         user.passwordHash
       );
 
-      if (!passwordMatches) {
+      if (!senhaCorreta) {
         return res.status(401).json({
           success: false,
           message: "E-mail ou senha incorretos."
         });
       }
 
-      req.session.regenerate((err) => {
-        if (err) {
+      req.session.regenerate((error) => {
+        if (error) {
           return res.status(500).json({
             success: false,
             message: "Não foi possível iniciar a sessão."
@@ -146,7 +164,7 @@ router.post(
 
         req.session.userId = user.id;
 
-        return req.session.save((saveError) => {
+        req.session.save((saveError) => {
           if (saveError) {
             return res.status(500).json({
               success: false,
