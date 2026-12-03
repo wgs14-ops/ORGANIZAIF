@@ -1,4 +1,3 @@
-
 const sequelize = require("../config/database");
 
 const User = require("./User");
@@ -10,130 +9,109 @@ const Material = require("./Material");
 const Category = require("./Category");
 const TaskCategory = require("./TaskCategory");
 
-// RELACIONAMENTO 1:1
+// USUÁRIO E PERFIL (1:1)
 User.hasOne(Profile, {
   foreignKey: "userId",
-  as: "profile",
   onDelete: "CASCADE"
 });
 
 Profile.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO 1:N - USUÁRIO E MATÉRIAS
+// USUÁRIO E MATÉRIAS (1:N)
 User.hasMany(Subject, {
   foreignKey: "userId",
-  as: "subjects",
   onDelete: "CASCADE"
 });
 
 Subject.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO 1:N - USUÁRIO E TAREFAS
+// USUÁRIO E TAREFAS (1:N)
 User.hasMany(Task, {
   foreignKey: "userId",
-  as: "tasks",
   onDelete: "CASCADE"
 });
 
 Task.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO 1:N - MATÉRIAS E TAREFAS
+// MATÉRIAS E TAREFAS (1:N)
 Subject.hasMany(Task, {
   foreignKey: "subjectId",
-  as: "tasks",
   onDelete: "CASCADE"
 });
 
 Task.belongsTo(Subject, {
-  foreignKey: "subjectId",
-  as: "subject"
+  foreignKey: "subjectId"
 });
 
-// RELACIONAMENTO 1:N - USUÁRIO E PROVAS
+// USUÁRIO E AVALIAÇÕES (1:N)
 User.hasMany(Exam, {
   foreignKey: "userId",
-  as: "exams",
   onDelete: "CASCADE"
 });
 
 Exam.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO 1:N - MATÉRIAS E PROVAS
+// MATÉRIAS E AVALIAÇÕES (1:N)
 Subject.hasMany(Exam, {
   foreignKey: "subjectId",
-  as: "exams",
   onDelete: "CASCADE"
 });
 
 Exam.belongsTo(Subject, {
-  foreignKey: "subjectId",
-  as: "subject"
+  foreignKey: "subjectId"
 });
 
-// RELACIONAMENTO 1:N - USUÁRIO E MATERIAIS
+// USUÁRIO E MATERIAIS (1:N)
 User.hasMany(Material, {
   foreignKey: "userId",
-  as: "materials",
   onDelete: "CASCADE"
 });
 
 Material.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO 1:N - MATÉRIAS E MATERIAIS
+// MATÉRIAS E MATERIAIS (1:N)
 Subject.hasMany(Material, {
   foreignKey: "subjectId",
-  as: "materials",
   onDelete: "CASCADE"
 });
 
 Material.belongsTo(Subject, {
-  foreignKey: "subjectId",
-  as: "subject"
+  foreignKey: "subjectId"
 });
 
-// RELACIONAMENTO 1:N - USUÁRIO E CATEGORIAS
+// USUÁRIO E CATEGORIAS (1:N)
 User.hasMany(Category, {
   foreignKey: "userId",
-  as: "categories",
   onDelete: "CASCADE"
 });
 
 Category.belongsTo(User, {
-  foreignKey: "userId",
-  as: "user"
+  foreignKey: "userId"
 });
 
-// RELACIONAMENTO N:N - TAREFAS E CATEGORIAS
+// TAREFAS E CATEGORIAS (N:N)
 Task.belongsToMany(Category, {
   through: TaskCategory,
   foreignKey: "taskId",
-  otherKey: "categoryId",
-  as: "categories"
+  otherKey: "categoryId"
 });
 
 Category.belongsToMany(Task, {
   through: TaskCategory,
   foreignKey: "categoryId",
-  otherKey: "taskId",
-  as: "tasks"
+  otherKey: "taskId"
 });
 
-// EXPORTAÇÃO DOS MODELS
 module.exports = {
   sequelize,
   User,
