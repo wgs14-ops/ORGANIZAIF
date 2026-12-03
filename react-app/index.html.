@@ -7,6 +7,7 @@
     <meta name="description" content="Consulta de matérias do ORGANIZAIF" />
     <title>ORGANIZAIF | Matérias</title>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
