@@ -1,10 +1,10 @@
-
 require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
 const helmet = require("helmet");
 const session = require("express-session");
+
 const SequelizeStore = require("connect-session-sequelize")(
   session.Store
 );
@@ -14,7 +14,9 @@ const { sequelize } = require("./models");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Segurança e configurações gerais
+// CONFIGURAÇÕES
+app.set("trust proxy", 1);
+
 app.use(helmet({
   contentSecurityPolicy: false
 }));
@@ -22,7 +24,7 @@ app.use(helmet({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Configuração das sessões
+// SESSÕES
 const sessionStore = new SequelizeStore({
   db: sequelize,
   tableName: "Sessions",
@@ -30,25 +32,32 @@ const sessionStore = new SequelizeStore({
   expiration: 24 * 60 * 60 * 1000
 });
 
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    store: sessionStore,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 24 * 60 * 60 * 1000
-    }
-  })
-);
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  store: sessionStore,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 24 * 60 * 60 * 1000
+  }
+}));
 
-// Arquivos públicos
+// ARQUIVOS PÚBLICOS
 app.use(express.static(path.join(__dirname, "public")));
 
-// Verificação do servidor
+// ROTAS DA API
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/subjects", require("./routes/subjectRoutes"));
+app.use("/api/tasks", require("./routes/taskRoutes"));
+app.use("/api/exams", require("./routes/examRoutes"));
+app.use("/api/materials", require("./routes/materialRoutes"));
+app.use("/api/categories", require("./routes/categoryRoutes"));
+app.use("/api/profile", require("./routes/profileRoutes"));
+
+// VERIFICAR SERVIDOR
 app.get("/api/status", (req, res) => {
   res.json({
     success: true,
@@ -56,14 +65,12 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-// Página inicial
+// PÁGINA INICIAL
 app.get("/", (req, res) => {
-  res.sendFile(
-    path.join(__dirname, "public", "index.html")
-  );
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Rota para páginas não encontradas
+// ROTA NÃO ENCONTRADA
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -71,7 +78,7 @@ app.use((req, res) => {
   });
 });
 
-// Tratamento de erros
+// TRATAMENTO DE ERROS
 app.use((err, req, res, next) => {
   console.error("Erro:", err);
 
@@ -81,20 +88,27 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Inicialização
+// INICIAR SERVIDOR
 async function iniciarServidor() {
   try {
+    if (!process.env.SESSION_SECRET) {
+      throw new Error("SESSION_SECRET não foi configurado.");
+    }
+
     await sequelize.authenticate();
 
+    // Cria as tabelas que ainda não existem.
+    await sequelize.sync();
+
+    // Cria a tabela de sessões.
     await sessionStore.sync();
 
     console.log("Banco de dados conectado!");
 
     app.listen(PORT, () => {
-      console.log(
-        `ORGANIZAIF funcionando na porta ${PORT}`
-      );
+      console.log(`ORGANIZAIF funcionando na porta ${PORT}`);
     });
+
   } catch (error) {
     console.error(
       "Erro ao iniciar o ORGANIZAIF:",
