@@ -1,0 +1,94 @@
+
+import { useEffect, useState } from "react";
+
+function App() {
+  const [materias, setMaterias] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+
+  async function buscarMaterias() {
+    try {
+      setCarregando(true);
+      setErro("");
+
+      const resposta = await fetch("/api/subjects", {
+        credentials: "include"
+      });
+
+      if (!resposta.ok) {
+        if (resposta.status === 401) {
+          throw new Error("Faça login no ORGANIZAIF para consultar as matérias.");
+        }
+
+        throw new Error("Não foi possível carregar as matérias.");
+      }
+
+      const dados = await resposta.json();
+
+      setMaterias(dados.data || dados);
+    } catch (error) {
+      setErro(error.message);
+    } finally {
+      setCarregando(false);
+    }
+  }
+
+  useEffect(() => {
+    buscarMaterias();
+  }, []);
+
+  return (
+    <main className="container">
+      <header className="header">
+        <h1>ORGANIZAIF</h1>
+        <p>Consulta de matérias cadastradas</p>
+      </header>
+
+      <section className="content">
+        <div className="section-header">
+          <div>
+            <h2>Matérias</h2>
+            <p>Registros armazenados no banco de dados</p>
+          </div>
+
+          <button onClick={buscarMaterias}>
+            Atualizar
+          </button>
+        </div>
+
+        {carregando && <p>Carregando matérias...</p>}
+
+        {erro && (
+          <div className="error">
+            {erro}
+          </div>
+        )}
+
+        {!carregando && !erro && materias.length === 0 && (
+          <p className="empty">
+            Nenhuma matéria cadastrada.
+          </p>
+        )}
+
+        {!carregando && !erro && materias.length > 0 && (
+          <div className="list">
+            {materias.map((materia) => (
+              <article className="subject" key={materia.id}>
+                <div>
+                  <h3>{materia.name}</h3>
+                  <p>
+                    Professor: {materia.teacher || "Não informado"}
+                  </p>
+                </div>
+
+                <span>#{materia.id}</span>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default App;
