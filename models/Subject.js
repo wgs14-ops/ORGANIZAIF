@@ -9,20 +9,35 @@ const Subject = sequelize.define("Subject", {
     autoIncrement: true
   },
 
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "user_id"
+  },
+
   name: {
-    type: DataTypes.STRING,
-    allowNull: false
+    type: DataTypes.STRING(100),
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: "O nome da matéria é obrigatório."
+      }
+    }
   },
 
   teacher: {
-    type: DataTypes.STRING,
+    type: DataTypes.STRING(100),
     allowNull: true
   },
 
   color: {
-    type: DataTypes.STRING,
-    allowNull: true
+    type: DataTypes.STRING(20),
+    allowNull: true,
+    defaultValue: "#4F8A70"
   }
+}, {
+  tableName: "Subjects",
+  timestamps: true
 });
 
 module.exports = Subject;
