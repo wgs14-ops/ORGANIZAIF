@@ -9,14 +9,42 @@ const Exam = sequelize.define("Exam", {
     autoIncrement: true
   },
 
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "user_id"
+  },
+
+  subjectId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "subject_id"
+  },
+
   title: {
-    type: DataTypes.STRING,
-    allowNull: false
+    type: DataTypes.STRING(150),
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: "O título da avaliação é obrigatório."
+      }
+    }
+  },
+
+  description: {
+    type: DataTypes.TEXT,
+    allowNull: true
   },
 
   examDate: {
     type: DataTypes.DATEONLY,
-    allowNull: false
+    allowNull: false,
+    field: "exam_date"
+  },
+
+  location: {
+    type: DataTypes.STRING(150),
+    allowNull: true
   },
 
   content: {
@@ -24,10 +52,18 @@ const Exam = sequelize.define("Exam", {
     allowNull: true
   },
 
-  location: {
-    type: DataTypes.STRING,
-    allowNull: true
+  status: {
+    type: DataTypes.ENUM(
+      "agendada",
+      "realizada",
+      "cancelada"
+    ),
+    allowNull: false,
+    defaultValue: "agendada"
   }
+}, {
+  tableName: "Exams",
+  timestamps: true
 });
 
 module.exports = Exam;
