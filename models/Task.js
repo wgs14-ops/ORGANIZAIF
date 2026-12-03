@@ -9,9 +9,26 @@ const Task = sequelize.define("Task", {
     autoIncrement: true
   },
 
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "user_id"
+  },
+
+  subjectId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    field: "subject_id"
+  },
+
   title: {
-    type: DataTypes.STRING,
-    allowNull: false
+    type: DataTypes.STRING(150),
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: "O título da tarefa é obrigatório."
+      }
+    }
   },
 
   description: {
@@ -21,18 +38,32 @@ const Task = sequelize.define("Task", {
 
   dueDate: {
     type: DataTypes.DATEONLY,
-    allowNull: true
+    allowNull: true,
+    field: "due_date"
   },
 
   status: {
-    type: DataTypes.STRING,
+    type: DataTypes.ENUM(
+      "pendente",
+      "em andamento",
+      "concluida"
+    ),
+    allowNull: false,
     defaultValue: "pendente"
   },
 
   priority: {
-    type: DataTypes.STRING,
+    type: DataTypes.ENUM(
+      "baixa",
+      "normal",
+      "alta"
+    ),
+    allowNull: false,
     defaultValue: "normal"
   }
+}, {
+  tableName: "Tasks",
+  timestamps: true
 });
 
 module.exports = Task;
